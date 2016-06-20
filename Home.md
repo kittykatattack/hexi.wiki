@@ -4,6 +4,11 @@ Here is the base for a memory game.
 It is by no mean finished,  
 for now, it compares the content of two clicked cells.
 
+To translate this script in Javascript :  
+* Install Python 3.x
+* Install Transcrypt  : _pip install transcrypt_ from command line
+* Translate the script : _transcrypt your_script.py_ from commande line 
+
 ```python
 import random
 
