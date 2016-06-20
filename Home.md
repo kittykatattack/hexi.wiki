@@ -8,6 +8,10 @@ To translate this script in Javascript :
 * Install Transcrypt  : _pip install transcrypt_ from command line
 * Translate the script : _transcrypt your_script.py_ from commande line 
 
+This script is the base for a memory game.  
+It's by no mean complete. For now, it allows the comparison  
+between two cells content 
+
 ```python
 import random
 
