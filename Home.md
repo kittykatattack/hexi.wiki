@@ -11,7 +11,7 @@ To translate this script in Javascript :
 ```python
 import random
 
-# The cells content will be filled with the followin values
+# The cells content will be filled with the following values
 # Le contenu des cellules seront remplies avec les valeurs suivantes
 choices = ["A", "B", "C", "D"]
 
@@ -27,7 +27,7 @@ class Mouse:
 		self.tapped = True
 
 # Main Grid wich contents all the cells
-# Grille principales contenant les cellules
+# Grille principale contenant les cellules
 class Grid:
 	def __init__(self, game, rows=8,  cols=8):
 		self.offset = 4
