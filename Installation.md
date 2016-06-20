@@ -1,1 +1,0 @@
-The first prerequisite is to install Python
