@@ -13,99 +13,95 @@ It's by no mean complete. For now, it allows the comparison
 between two cells content 
 
 ```python
-import random
-
 # The cells content will be filled with the following values
 # Le contenu des cellules seront remplies avec les valeurs suivantes
-choices = ["A", "B", "C", "D"]
+choices = ["A"]
 
-# Choose a random element in a list
-# Choisi un element au hasard dans une liste
+
 def choose(liste):
     index = Math.floor(Math.random() * len(liste));
     return liste[index]
 
-# Mouse manager
-# Gestion de la souris
-class Mouse:
-	def __init__(self, game):
-		self.pointer = game.pointer
-		self.pointer.tap = self.tap
-		self.tapped = False
-
-	def tap(self):
-		self.tapped = True
 
 # Main Grid wich contents all the cells
 # Grille principale contenant les cellules
 class Grid:
-	def __init__(self, game, rows=8,  cols=8):
-		self.offset = 4
-		self.game = game
-		self.rows = rows
-		self.cols = rows
-		self.ligs = [[0 for i in range(self.rows)] for j in range(self.cols)]
+    def __init__(self, game, rows=10,  cols=10):
+        self.offset = 4
+        self.game = game
+        self.rows = rows
+        self.cols = rows
+        self.ligs = [[0 for i in range(self.rows)] for j in range(self.cols)]
 
-	def display(self):	
-		num = 1
-		for i in range(self.cols):
-			for j in range(self.rows):
-			   rect = self.game.rectangle(48, 48, "blue")
-			   rect.x = j *(48  + self.offset )
-			   rect.y = i * (48  + self.offset )
-			   rect.num = num
-			   rect.content = choose(choices)
-			   self.ligs[i][j] = rect
-			   num += 1
+    def display(self):  
+        num = 1
+        for i in range(self.cols):
+            for j in range(self.rows):
+               #rect = self.game.rectangle(48, 48, "blue")
+               rect = self.game.sprite("images/explorer.png")
+               rect.x = j *(48  + self.offset ) + 16
+               rect.y = i * (48  + self.offset ) + 14
+               rect.num = num
+               rect.content = choose(choices)
+               self.ligs[i][j] = rect
+               num += 1
 # Game Handler
-# Gestion du Jeu				 					 
+# Gestion du Jeu                                     
 class Memory:
-	def __init__(self, width=512, height=512):
-		self.game = hexi(width, height, self.setup)
-		self.game.backgroundColor = "black"
-		self.mouse = Mouse(self.game).pointer
-		self.grid = Grid(self.game)
-		self.curcell = None
-		self.counter = -1
-		self.comparator = []
+    def __init__(self, width=512, height=512):
+        self.game = hexi(width, height, self.setup)
+        self.game.backgroundColor = "black"
+        self.mouse = self.game.pointer
+        self.mouse.tap = self.tap
+        self.grid = Grid(self.game)
+        self.curcell = None
+        self.counter = -1
+        self.comparator = []
+        self.tapped = True
 
-	def setup(self):
-		self.game.scaleToWindow("seaGreen")
-		self.grid.display()	
-		self.game.state = self.play
+    def tap(self):
+        self.tapped = True
 
-	def get_curcell(self):
-		for i in range(self.grid.rows):
-			for j in range(self.grid.cols):
-				curcell = self.grid.ligs[i][j]
-				if(self.game.hit(self.game.pointer, curcell)):
-					self.curcell = curcell		
+    def setup(self):
+        self.game.scaleToWindow("seaGreen")
+        self.grid.display() 
+        self.game.state = self.play
 
-	def inc_counter(self):
-		self.counter += 1
-		if self.counter > 1:
-			self.counter = 0
-			self.comparator = []
+    def get_curcell(self):
+        for i in range(self.grid.rows):
+            for j in range(self.grid.cols):
+                curcell = self.grid.ligs[i][j]
+                if(self.game.hit(self.game.pointer, curcell)):
+                    self.curcell = curcell      
 
-	def check_comparator(self):
-		cella, cellb = self.comparator[0], self.comparator[1]
-		if len(self.comparator) > 1:
-			if (cella.num != cellb.num ):
-				if(cella.content == cellb.content ):
-					cella.fillStyle  = "#ff0000"
-					cellb.fillStyle  = "#ff0000"
+    def inc_counter(self):
+        self.counter += 1
+        if self.counter > 1:
+            self.counter = 0
+            self.comparator = []
 
-	def play(self):
-		self.get_curcell()
-		if (self.mouse.tapped):
-			self.inc_counter()
-			self.comparator[self.counter] = self.curcell
-			self.mouse.tapped = False
-			self.check_comparator()
-			
+    def check_comparator(self):
+        cella, cellb = self.comparator[0], self.comparator[1]
+        if len(self.comparator) > 1:
+            if (cella.num != cellb.num ):                
+                if(cella.content == cellb.content ):
+                    cella.fillStyle  = "#ff0000"
+                    cellb.fillStyle  = "#ff0000"
+                    cellb.alpha = 0
+                    cella.alpha = 0
+                    alert("TILT")
 
-	def start(self):
-		self.game.start()
+    def play(self):
+        self.get_curcell()
+        if (self.mouse.tapped):
+            self.inc_counter()
+            self.comparator[self.counter] = self.curcell
+            self.mouse.tapped = False
+            self.check_comparator()
+
+
+    def start(self):
+        self.game.start()
 
 memory = Memory()
 memory.start()
