@@ -100,7 +100,6 @@ class Memory:
             self.mouse.tapped = False
             self.check_comparator()
 
-
     def start(self):
         self.game.start()
 
