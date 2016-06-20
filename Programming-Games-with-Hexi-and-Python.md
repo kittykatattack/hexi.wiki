@@ -19,6 +19,10 @@ import random
 # Le contenu des cellules seront remplies avec les valeurs suivantes
 choices = ["A", "B", "C", "D"]
 
+def choose(liste):
+    index = Math.floor(Math.random() * len(liste));
+    return liste[index]
+
 # Mouse manager
 # Gestion de la souris
 class Mouse:
@@ -48,7 +52,7 @@ class Grid:
 			   rect.x = j *(48  + self.offset )
 			   rect.y = i * (48  + self.offset )
 			   rect.num = num
-			   rect.content = random.choice(choices)
+			   rect.content = choose(choices)
 			   self.ligs[i][j] = rect
 			   num += 1
 # Game Handler
