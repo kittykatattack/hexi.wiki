@@ -40,7 +40,7 @@ class Grid:
 		num = 1
 		for i in range(self.cols):
 			for j in range(self.rows):
-			   rect = self.game.rectangle(48,48, "blue")
+			   rect = self.game.rectangle(48, 48, "blue")
 			   rect.x = j *(48  + self.offset )
 			   rect.y = i * (48  + self.offset )
 			   rect.num = num
