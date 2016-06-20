@@ -73,7 +73,6 @@ class Memory:
 
 	def check_comparator(self):
 		cella, cellb = self.comparator[0], self.comparator[1]
-		window.cell = cella
 		if len(self.comparator) > 1:
 			if (cella.num != cellb.num ):
 				if(cella.content == cellb.content ):
