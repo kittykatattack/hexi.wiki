@@ -1,8 +1,8 @@
-Using Hexi in Python****
+Using Hexi in Python
 
 Here is the base for a memory game.
-It is by no mean finished. But it does the basic.
-
+It is by no mean finished,  
+for now, it compares the content of two clicked cells.
 
 ```python
 import random
