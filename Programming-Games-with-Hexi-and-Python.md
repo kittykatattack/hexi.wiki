@@ -19,6 +19,8 @@ import random
 # Le contenu des cellules seront remplies avec les valeurs suivantes
 choices = ["A", "B", "C", "D"]
 
+# Choose a random element in a list
+# Choisi un element au hasard dans une liste
 def choose(liste):
     index = Math.floor(Math.random() * len(liste));
     return liste[index]
