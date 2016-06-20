@@ -2,8 +2,8 @@ Using Hexi in Python
 
 The purpose of this wiki is to introduce kids to game programming,  
 using Python as main language.  
-So I did not attempt to find and apply any optimisation or advanced pythonic 
-concept. 
+It is written in a very simple way, in order to be the most comprensible and not the more  
+astute.   
 Also, remember this script is in final translated to Javascript with Transcrypt, 
 and so, don't be suprised to not be able to load standard modules.  
 You can find the doc on Transcrypt here : [http://transcrypt.org/](http://transcrypt.org/)
