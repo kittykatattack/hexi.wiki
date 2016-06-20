@@ -37,8 +37,7 @@ class Grid:
         num = 1
         for i in range(self.cols):
             for j in range(self.rows):
-               #rect = self.game.rectangle(48, 48, "blue")
-               rect = self.game.sprite("images/explorer.png")
+               rect = self.game.rectangle(48, 48, "blue")
                rect.x = j *(48  + self.offset ) + 16
                rect.y = i * (48  + self.offset ) + 14
                rect.num = num
