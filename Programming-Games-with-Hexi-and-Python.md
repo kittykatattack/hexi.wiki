@@ -4,6 +4,9 @@ The purpose of this wiki is to introduce kids to game programming,
 using Python as main language.  
 So I did not attempt to find and apply any optimisation or advanced pythonic 
 concept. 
+Also, remember this script is in final translated to Javascript with Transcrypt, 
+and so, don't be suprised to not be able to load standard modules.  
+You can find the doc on Transcrypt here : [http://transcrypt.org/](http://transcrypt.org/)
 
 To translate this script in Javascript :  
 * Install Python 3.x
