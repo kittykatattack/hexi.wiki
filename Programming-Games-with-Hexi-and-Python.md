@@ -20,13 +20,11 @@ between two cells content
 ```python
 # The cells content will be filled with the following values
 # Le contenu des cellules seront remplies avec les valeurs suivantes
-choices = ["A"]
-
+choices = ["A", "B", "C", "D", "E"]
 
 def choose(liste):
     index = Math.floor(Math.random() * len(liste));
     return liste[index]
-
 
 # Main Grid wich contents all the cells
 # Grille principale contenant les cellules
