@@ -1,8 +1,7 @@
 Using Hexi in Python
 
-Here is the base for a memory game.
-It is by no mean finished,  
-for now, it compares the content of two clicked cells.
+The purpose of this wiki is to introduce kids to game programming,  
+using Python as main language.  
 
 To translate this script in Javascript :  
 * Install Python 3.x
@@ -12,8 +11,12 @@ To translate this script in Javascript :
 ```python
 import random
 
+# The cells content will be filled with the followin values
+# Le contenu des cellules seront remplies avec les valeurs suivantes
 choices = ["A", "B", "C", "D"]
 
+# Mouse manager
+# Gestion de la souris
 class Mouse:
 	def __init__(self, game):
 		self.pointer = game.pointer
@@ -23,6 +26,8 @@ class Mouse:
 	def tap(self):
 		self.tapped = True
 
+# Main Grid wich contents all the cells
+# Grille principales contenant les cellules
 class Grid:
 	def __init__(self, game, rows=8,  cols=8):
 		self.offset = 4
@@ -42,7 +47,8 @@ class Grid:
 			   rect.content = random.choice(choices)
 			   self.ligs[i][j] = rect
 			   num += 1
-				 					 
+# Game Handler
+# Gestion du Jeu				 					 
 class Memory:
 	def __init__(self, width=512, height=512):
 		self.game = hexi(width, height, self.setup)
