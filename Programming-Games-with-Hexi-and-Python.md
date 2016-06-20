@@ -2,6 +2,8 @@ Using Hexi in Python
 
 The purpose of this wiki is to introduce kids to game programming,  
 using Python as main language.  
+So I did not attempt to find and apply any optimisation or advanced pythonic 
+concept. 
 
 To translate this script in Javascript :  
 * Install Python 3.x
@@ -88,7 +90,6 @@ class Memory:
                     cellb.fillStyle  = "#ff0000"
                     cellb.alpha = 0
                     cella.alpha = 0
-                    alert("TILT")
 
     def play(self):
         self.get_curcell()
