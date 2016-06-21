@@ -18,9 +18,10 @@ It's by no mean complete. For now, it allows the comparison
 between two cells content 
 
 ```python
+
 # The cells content will be filled with the following values
 # Le contenu des cellules seront remplies avec les valeurs suivantes
-choices = ["A", "B", "C", "D", "E"]
+choices = ["A", "B", "C"]
 
 def choose(liste):
     index = Math.floor(Math.random() * len(liste));
@@ -35,17 +36,26 @@ class Grid:
         self.rows = rows
         self.cols = rows
         self.ligs = [[0 for i in range(self.rows)] for j in range(self.cols)]
+        self.spr = [[0 for i in range(self.rows)] for j in range(self.cols)]
 
     def display(self):  
-        num = 1
+        num = 0
         for i in range(self.cols):
             for j in range(self.rows):
-               rect = self.game.rectangle(48, 48, "blue")
+               rect = self.game.sprite("images/explorer.png")
                rect.x = j *(48  + self.offset ) + 16
                rect.y = i * (48  + self.offset ) + 14
                rect.num = num
                rect.content = choose(choices)
-               self.ligs[i][j] = rect
+              
+               rectb = self.game.rectangle(48, 48, "blue")
+               rectb.x = j *(48  + self.offset )
+               rectb.y = i * (48  + self.offset )  
+               rectb.num = num
+               
+               self.ligs[i][j] = rectb
+               self.spr[i][j] = rect
+
                num += 1
 # Game Handler
 # Gestion du Jeu                                     
@@ -83,15 +93,25 @@ class Memory:
             self.comparator = []
 
     def check_comparator(self):
-        cella, cellb = self.comparator[0], self.comparator[1]
-        if len(self.comparator) > 1:
-            if (cella.num != cellb.num ):                
-                if(cella.content == cellb.content ):
-                    cella.fillStyle  = "#ff0000"
-                    cellb.fillStyle  = "#ff0000"
-                    cellb.alpha = 0
-                    cella.alpha = 0
 
+        def resetcell(cells):
+            def _reset():
+                cells[0].alpha = 1
+                cells[1].alpha = 1
+            return _reset 
+
+        if len(self.comparator) > 1:
+            cella, cellb = self.comparator[0], self.comparator[1]
+            if (cella.num != cellb.num ):                
+                    icella, jcella = cella.num % 10, cella.num // 10
+                    icellb, jcellb = cellb.num % 10, cellb.num // 10
+                    contenta = self.grid.spr[icella][jcella].content 
+                    contentb = self.grid.spr[icellb][jcellb].content                     
+                    cellb.alpha = 0
+                    cella.alpha = 0                     
+                    if (contenta != contentb):
+                        setTimeout(resetcell([cella, cellb]), 1000)
+                        
     def play(self):
         self.get_curcell()
         if (self.mouse.tapped):
@@ -99,6 +119,7 @@ class Memory:
             self.comparator[self.counter] = self.curcell
             self.mouse.tapped = False
             self.check_comparator()
+
 
     def start(self):
         self.game.start()
