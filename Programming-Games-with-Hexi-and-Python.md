@@ -15,7 +15,9 @@ To translate this script in Javascript :
 
 This script is the base for a memory game.  
 It's by no mean complete. For now, it allows the comparison  
-between two cells content 
+between two cells content
+
+Todo : replace list of letters by list of Sprites in choices 
 
 ```python
 
