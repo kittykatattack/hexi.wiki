@@ -44,32 +44,6 @@ class Grid:
         self.ligs = [[0 for i in range(self.rows)] for j in range(self.cols)]
         self.spr = [[0 for i in range(self.rows)] for j in range(self.cols)]
 
-    def _display(self):  
-        num = 0
-        for i in range(self.cols):
-            for j in range(self.rows):
-               posx, posy  = j *(128  + self.offset ), i * (128  + self.offset ) 
-               #rect = self.game.sprite("images/explorer.png")
-               rect = self.game.rectangle(128, 128, colors[num%2])
-               rect.x =  posx #+ 16
-               rect.y =  posy #+ 14
-               rect.num = num
-               rect.content = choose(choices)
-              
-               rectb = self.game.rectangle(128, 128, "blue")
-               rectb.x = posx
-               rectb.y = posy
-               rectb.num = num
-               
-               rectb.alpha = 0
-
-               self.ligs[i][j] = rectb
-               self.spr[i][j] = rect
-
-
-               num += 1
-
-
     def  display(self):
         numcells = self.rows * self.cols
         cells = range(16)
@@ -90,8 +64,7 @@ class Grid:
             rectb.num = num
             self.ligs[i][j] = rectb
             self.spr[i][j] = rect
-               
-           
+                      
 # Game Handler
 # Gestion du Jeu                                     
 class Memory:
