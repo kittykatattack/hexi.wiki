@@ -15,7 +15,50 @@ To translate this script in Javascript :
 
 You can play and match two colors...
 
+```javascript
+
+var JS  = JS || {};
+
+JS = (function () {
+    function shuffle(a) {
+        var j, x, i;
+        for (i = a.length; i; i -= 1) {
+            j = Math.floor(Math.random() * i);
+            x = a[i - 1];
+            a[i - 1] = a[j];
+            a[j] = x;
+        }
+    }
+
+    //Function to convert hex format to a rgb color
+    function rgb2hex(rgb){
+     rgb = rgb.match(/^rgba?[\s+]?\([\s+]?(\d+)[\s+]?,[\s+]?(\d+)[\s+]?,[\s+]?(\d+)[\s+]?/i);
+     return (rgb && rgb.length === 4) ? "#" +
+      ("0" + parseInt(rgb[1],10).toString(16)).slice(-2) +
+      ("0" + parseInt(rgb[2],10).toString(16)).slice(-2) +
+      ("0" + parseInt(rgb[3],10).toString(16)).slice(-2) : '';
+    }
+
+    function randhexcol() {
+    	return '#' + ("000000" + Math.random().toString(16).slice(2, 8).toUpperCase()).slice(-6);
+    }
+
+    return {
+      shuffle : shuffle,
+      rgb2hex : rgb2hex,
+      iter : MochiKit.Iter.iter,
+      log : MochiKit.Logging.log,
+      logpane : MochiKit.LoggingPane.createLoggingPane
+    }
+
+})();
+```
+
+
+
 ```python
+#file : memory.py
+rgb2hex = JS.rgb2hex
 color1 = rgb2hex("rgba(255,0,0,0)")
 color2 = rgb2hex("rgba(255,255,0,0)")
 color3 = rgb2hex("rgba(255,255,255,0)")
@@ -27,11 +70,8 @@ color8 = rgb2hex("rgba(255,0,128,0)")
 
 colors = [color1,color2, color3, color4, color5, color6, color7, color8]
 allcolors = [color for  tuplecolor in zip(colors, colors) for color in tuplecolor]
-shuffle(allcolors)
+JS.shuffle(allcolors)
 
-def choose(liste):
-    index = Math.floor(Math.random() * len(liste));
-    return liste[index]
 
 # Main Grid wich contents all the cells
 # Grille principale contenant les cellules
@@ -47,8 +87,8 @@ class Grid:
     def  display(self):
         numcells = self.rows * self.cols
         cells = range(16)
-        shuffle(cells)
-        shuffle(colors)
+        JS.shuffle(cells)
+        JS.shuffle(colors)
         for num in cells:
             color = allcolors[num]
             i, j = num % self.cols, num // self.rows
@@ -64,7 +104,8 @@ class Grid:
             rectb.num = num
             self.ligs[i][j] = rectb
             self.spr[i][j] = rect
-                      
+               
+           
 # Game Handler
 # Gestion du Jeu                                     
 class Memory:
@@ -103,7 +144,6 @@ class Memory:
     def check_comparator(self):
         numrows = self.grid.rows
         numcols = self.grid.cols 
-        liste = [1,2,3,4]
 
         def resetcell(cells):
             def _reset():
