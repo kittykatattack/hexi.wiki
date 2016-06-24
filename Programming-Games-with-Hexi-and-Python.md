@@ -13,10 +13,29 @@ To translate this script in Javascript :
 * Install Transcrypt  : _pip install transcrypt_ from command line
 * Translate the script : _transcrypt your_script.py_ from commande line 
 
+
 You can play and match two colors...
+```html
+<!doctype html>
+<meta charset="utf-8">
+<title>Memory</title>
+<body>
+<p>
+
+<script src="../bin/hexi.min.js"></script>
+
+<!-- Main application file -->
+
+<script src="src/Mochikit.js"></script>
+<script src="src/tools.js"></script>
+<script src="src/__javascript__/memory.js"></script>
+</body>
+
+```
+
 
 ```javascript
-
+// File : tools.js
 var JS  = JS || {};
 
 JS = (function () {
