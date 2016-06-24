@@ -73,10 +73,7 @@ JS = (function () {
 })();
 ```
 
-
-
 ```python
-#file : memory.py
 rgb2hex = JS.rgb2hex
 color1 = rgb2hex("rgba(255,0,0,0)")
 color2 = rgb2hex("rgba(255,255,0,0)")
@@ -90,6 +87,16 @@ color8 = rgb2hex("rgba(255,0,128,0)")
 colors = [color1,color2, color3, color4, color5, color6, color7, color8]
 allcolors = [color for  tuplecolor in zip(colors, colors) for color in tuplecolor]
 JS.shuffle(allcolors)
+
+
+
+# Helper Functions:
+def all(iterable):
+    for element in iterable:
+        if not element:
+            return False
+    return True
+
 
 
 # Main Grid wich contents all the cells
@@ -112,17 +119,23 @@ class Grid:
             color = allcolors[num]
             i, j = num % self.cols, num // self.rows
             posx, posy  = j *(128  + self.offset ), i * (128  + self.offset ) 
-            rect = self.game.rectangle(128, 128, color)
-            rect.x = posx
-            rect.y = posy
-            rect.num = num
-            rect.content  = color
+            
+            # FrontFace : Sprite or Color
+            sprite = self.game.rectangle(128, 128, color)
+            sprite.x = posx
+            sprite.y = posy
+            sprite.num = num
+            sprite.content  = color
+            sprite.showed = False
+
+            # Backface 
             rectb = self.game.rectangle(128, 128, "blue")
             rectb.x = posx
             rectb.y = posy
             rectb.num = num
             self.ligs[i][j] = rectb
-            self.spr[i][j] = rect
+            self.spr[i][j] = sprite
+
                
            
 # Game Handler
@@ -175,14 +188,30 @@ class Memory:
             if (cella.num != cellb.num ):                
                     icella, jcella = cella.num % numcols, cella.num // numrows
                     icellb, jcellb = cellb.num % numcols, cellb.num // numrows
-                    contenta = self.grid.spr[icella][jcella].content 
-                    contentb = self.grid.spr[icellb][jcellb].content                     
+                    spritea = self.grid.spr[icella][jcella]
+                    spriteb  = self.grid.spr[icellb][jcellb]
+                    contenta = spritea.content 
+                    contentb = spriteb.content                     
                     cellb.alpha = 0
                     cella.alpha = 0                     
                     if (contenta != contentb):
                         setTimeout(resetcell([cella, cellb]), 1000)
-                        
+                    else:
+                        spritea.showed = True
+                        spriteb.showed = True
+
+
+    def check_endgame(self):
+        # flatten liste sprites
+        # On 'applatit la liste des sprites'
+        lst_spr = [sprite for liste_sprites in self.grid.spr for sprite in liste_sprites]
+        showed_values = [s.showed for s in lst_spr]
+        if (all(showed_values)):
+            for s in lst_spr:
+                s.alpha = 0
+                                            
     def play(self):
+        self.check_endgame()     
         self.get_curcell()
         if (self.mouse.tapped):
             self.inc_counter()
@@ -192,6 +221,9 @@ class Memory:
 
     def start(self):
         self.game.start()
+
+    def end(self):
+        console.log("END")
 
 memory = Memory()
 memory.start()
