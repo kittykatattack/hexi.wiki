@@ -13,6 +13,9 @@ To translate this script in Javascript :
 * Install Transcrypt  : _pip install transcrypt_ from command line
 * Translate the script : _transcrypt your_script.py_ from commande line 
 
+You can mail me to [Salvatore](mailto:salvatore.didio@gmail.com), if you want more
+details on running the script.
+
 
 You can play and match two colors...
 ```html
