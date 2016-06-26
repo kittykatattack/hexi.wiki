@@ -74,6 +74,8 @@ JS = (function () {
 ```
 
 ```python
+# memory.py
+# This file is translated to Javascript using Transcrypt
 rgb2hex = JS.rgb2hex
 color1 = rgb2hex("rgba(255,0,0,0)")
 color2 = rgb2hex("rgba(255,255,0,0)")
