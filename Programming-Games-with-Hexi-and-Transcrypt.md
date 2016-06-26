@@ -1,4 +1,4 @@
-Using Hexi in Python
+Using Hexi in Python via Transcrypt
 
 The purpose of this wiki is to introduce kids to game programming,  
 using Python as main language.  
